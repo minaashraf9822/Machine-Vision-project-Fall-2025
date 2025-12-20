@@ -1,0 +1,19 @@
+{
+  "classes": [
+    "PushUps",
+    "BrushingTeeth",
+    "Hammering",
+    "Typing"
+  ],
+  "sequence_length": 16,
+  "img_size": 128,
+  "test_accuracy": 0.9990108609199524,
+  "test_loss": 7.495972156524658,
+  "best_val_accuracy": 0.9990108609199524,
+  "best_val_loss": 6.080300331115723,
+  "epochs_completed": 16,
+  "epochs_planned": 30,
+  "early_stopped": true,
+  "training_time_minutes": 5.15,
+  "final_learning_rate": 9.999999747378752e-05
+}
