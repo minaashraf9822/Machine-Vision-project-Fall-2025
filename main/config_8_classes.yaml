@@ -1,0 +1,57 @@
+# 15-Class Configuration - Balanced for Kaggle
+data:
+  ucf101_url: "https://www.crcv.ucf.edu/data/UCF101/UCF101.rar"
+  
+  # 15 diverse classes - sweet spot for Kaggle Free Tier
+  actions:
+    # Daily Activities (2)
+    - "BrushingTeeth"
+    - "ApplyLipstick"
+    
+    # Sports - Ball Games (2)
+    - "Basketball"
+    - "TennisSwing"
+    
+    # Sports - Individual (2)
+    - "JumpingJack"
+    - "PushUps"
+    
+    # Music/Performance (2)
+    - "PlayingGuitar"
+    - "Drumming"
+    
+  num_classes: 15
+  frames_per_clip: 8
+  train_split: 0.80
+  val_split: 0.10
+  test_split: 0.10
+  random_seed: 42
+
+# Model - Optimized for 15 classes
+model:
+  cnn_backbone: "MobileNetV2"
+  input_shape: [8, 224, 224, 3]
+  lstm_units: [64, 32]
+  dropout_rate: 0.7
+  dense_units: 32
+
+# Training - Safe settings
+training:
+  batch_size: 1  # Safe for 15 classes
+  epochs: 10
+  validation_freq: 1
+
+# Optimizers
+optimizers:
+  sgd:
+    learning_rate: 0.01
+    momentum: 0.9
+    nesterov: true
+  adam:
+    learning_rate: 0.001
+    beta_1: 0.9
+    beta_2: 0.999
+    epsilon: 1.0e-7
+  adagrad:
+    learning_rate: 0.01
+    initial_accumulator_value: 0.1
